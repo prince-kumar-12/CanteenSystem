@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Canteen</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+.main{
+width:90%;
+margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+color:#c62828;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+font-weight:500;
+}
+
+.nav-links span{
+cursor:pointer;
+}
+
+/* CATEGORY BUTTONS */
+
+.categories{
+display:flex;
+gap:15px;
+margin:20px 0;
+}
+
+.cat{
+border:2px solid #c62828;
+padding:8px 18px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.active{
+background:#c62828;
+color:white;
+}
+
+/* MENU GRID */
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+}
+
+/* FOOD CARD */
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0 5px;
+}
+
+.price{
+font-weight:bold;
+margin-top:5px;
+}
+
+.add-btn{
+margin-top:10px;
+padding:8px 15px;
+border:2px solid #c62828;
+background:white;
+color:#c62828;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* CART PANEL */
+
+.cart{
+position:fixed;
+top:0;
+right:-380px;
+width:360px;
+height:100%;
+background:white;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+padding:20px;
+transition:0.3s;
+overflow:auto;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.cart-item img{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.qty button{
+border:none;
+background:#eee;
+width:25px;
+height:25px;
+cursor:pointer;
+}
+
+.total{
+margin-top:20px;
+font-weight:bold;
+}
+
+.serve{
+margin-top:10px;
+background:#c62828;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+border-radius:20px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+🐮 Deerwalk Foods
+</div>
+
+<div class="nav-links">
+<span>Order History</span>
+<span>Feedback</span>
+<span onclick="openCart()">Cart</span>
+</div>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="categories">
+
+<div class="cat">Breakfast</div>
+<div class="cat">Lunch</div>
+<div class="cat active">Snacks</div>
+<div class="cat">Dinner</div>
+
+</div>
+
+<h2>Snacks Menu</h2>
+
+<!-- FOOD GRID -->
+
+<div class="menu">
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?pasta">
+<h3>White Sauce Pasta</h3>
+<div class="price">Rs.200</div>
+<button class="add-btn" onclick="addToCart('White Sauce Pasta',200,'https://source.unsplash.com/100x100/?pasta')">Add to cart</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?dumplings">
+<h3>Chicken Mo:Mo</h3>
+<div class="price">Rs.200</div>
+<button class="add-btn" onclick="addToCart('Chicken Mo:Mo',200,'https://source.unsplash.com/100x100/?dumplings')">Add to cart</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?biryani">
+<h3>Chicken Biryani</h3>
+<div class="price">Rs.360</div>
+<button class="add-btn" onclick="addToCart('Chicken Biryani',360,'https://source.unsplash.com/100x100/?biryani')">Add to cart</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CART -->
+
+<div class="cart" id="cart">
+
+<div class="cart-header">
+<h2>My Cart</h2>
+<span onclick="closeCart()">✖</span>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="total" id="total">Total Amount : Rs.0</div>
+
+<button class="serve">Serve All</button>
+
+</div>
+
+
+<script>
+
+let cart=[]
+
+function openCart(){
+document.getElementById("cart").style.right="0"
+}
+
+function closeCart(){
+document.getElementById("cart").style.right="-380px"
+}
+
+function addToCart(name,price,img){
+
+let item=cart.find(i=>i.name===name)
+
+if(item){
+item.qty++
+}else{
+cart.push({name,price,img,qty:1})
+}
+
+renderCart()
+
+}
+
+function renderCart(){
+
+let container=document.getElementById("cartItems")
+container.innerHTML=""
+
+let total=0
+
+cart.forEach((item,index)=>{
+
+total+=item.price*item.qty
+
+container.innerHTML+=`
+
+<div class="cart-item">
+
+<img src="${item.img}">
+
+<div>
+
+<div>${item.name}</div>
+
+<div class="qty">
+
+<button onclick="changeQty(${index},-1)">-</button>
+<span>${item.qty}</span>
+<button onclick="changeQty(${index},1)">+</button>
+
+</div>
+
+</div>
+
+<span onclick="removeItem(${index})">❌</span>
+
+</div>
+
+`
+
+})
+
+document.getElementById("total").innerText="Total Amount : Rs."+total
+
+}
+
+function changeQty(i,val){
+
+cart[i].qty+=val
+
+if(cart[i].qty<=0){
+cart.splice(i,1)
+}
+
+renderCart()
+
+}
+
+function removeItem(i){
+
+cart.splice(i,1)
+
+renderCart()
+
+}
+
+</script>
+
+</body>
+</html>

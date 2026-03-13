@@ -1,0 +1,156 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+.main{
+    height: 110vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+.web-logo{
+    height:130px;
+    width: 30%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center ;
+}
+
+.hero{
+    height: 80vh;
+    width: 60%;
+    margin: auto;
+    border-radius: 30px;
+     cursor:grab;
+    background: #800000;
+    
+
+}
+.hero-welcome{
+    height: 130px;
+    width: 100%;
+    color: white;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* border: 2px solid yellow; */
+}
+.hero-Email{
+    height: 100px;
+    width: 100%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.icon{
+    height: 100px;
+   width:50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: gray;
+}
+.icon img{
+     height: 40px;
+     color:white ;
+    width: 100%;
+}
+input::placeholder{
+    margin-left: 40px;
+    opacity: 0.5;
+    left: 10px;
+    color: #800000;
+}
+.hero-Email input{
+   height:60px;
+width:80%;
+font-size:18px;
+border-radius:20px;
+padding-left:15px;
+border:none;
+outline:none;
+color:#800000;
+}
+.hero-password{
+    height: 100px;
+    width: 100%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero-password input{
+   height:60px;
+width:80%;
+font-size:18px;
+border-radius:20px;
+padding-left:15px;
+border:none;
+outline:none;
+color:#800000;
+}
+.hero-forgetPass{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content:center ;
+}
+.forgetPass{
+    height: 100px;
+    width:75%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.forgetPass .rem ,.forget{
+    height: 60px;
+    width: 40%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.rem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: large;
+    color: white;
+}
+.hero-submit{
+    height: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+button {
+    height: 70px;
+    width: 80%;
+    font-size: xx-large;
+    border-radius: 20px;
+    color: rgb(176, 168, 168);
+     cursor:grab;
+    border: none;
+    background:rgb(172, 34, 34);
+}
+button:active{
+    transform:scale(0.95);
+}
+.create{
+    height: 20px;
+    width: 90%;
+    color: white;
+    text-align: end;
+}
